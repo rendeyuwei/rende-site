@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>隐私政策 · DayCost日均花费</title>
+  <meta name="description" content="DayCost日均花费（DayCost）隐私政策：纯本机离线记账，不收集、不上传、不追踪任何个人数据。">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --desk-light: #EAE5DA;
+      --desk-dark: #11110F;
+      --paper-light: #FAF8F2;
+      --paper-dark: #1C1B18;
+      --stub-light: #F2EEE3;
+      --stub-dark: #171613;
+      --ink-light: #1B1A17;
+      --ink-dark: #F2EDE4;
+      --ink-soft-light: #3E3C36;
+      --ink-soft-dark: #D0C9BC;
+      --muted-light: #726D62;
+      --muted-dark: #979184;
+      --line-light: rgba(27, 26, 23, 0.11);
+      --line-dark: rgba(242, 237, 228, 0.12);
+      --line-strong-light: rgba(27, 26, 23, 0.22);
+      --line-strong-dark: rgba(242, 237, 228, 0.24);
+      --pine-light: #1B4D3E;
+      --pine-dark: #72C7AB;
+      --pine-soft-light: rgba(27, 77, 62, 0.09);
+      --pine-soft-dark: rgba(114, 199, 171, 0.14);
+      --shadow-light: 0 18px 44px rgba(27, 26, 23, 0.08), 0 2px 6px rgba(27, 26, 23, 0.05);
+      --shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.32);
+
+      --desk: var(--desk-light);
+      --paper: var(--paper-light);
+      --stub: var(--stub-light);
+      --ink: var(--ink-light);
+      --ink-soft: var(--ink-soft-light);
+      --muted: var(--muted-light);
+      --line: var(--line-light);
+      --line-strong: var(--line-strong-light);
+      --pine: var(--pine-light);
+      --pine-soft: var(--pine-soft-light);
+      --shadow: var(--shadow-light);
+
+      @media (prefers-color-scheme: dark) {
+        --desk: var(--desk-dark);
+        --paper: var(--paper-dark);
+        --stub: var(--stub-dark);
+        --ink: var(--ink-dark);
+        --ink-soft: var(--ink-soft-dark);
+        --muted: var(--muted-dark);
+        --line: var(--line-dark);
+        --line-strong: var(--line-strong-dark);
+        --pine: var(--pine-dark);
+        --pine-soft: var(--pine-soft-dark);
+        --shadow: var(--shadow-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --desk: light-dark(var(--desk-light), var(--desk-dark));
+        --paper: light-dark(var(--paper-light), var(--paper-dark));
+        --stub: light-dark(var(--stub-light), var(--stub-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --ink-soft: light-dark(var(--ink-soft-light), var(--ink-soft-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --line: light-dark(var(--line-light), var(--line-dark));
+        --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
+        --pine: light-dark(var(--pine-light), var(--pine-dark));
+        --pine-soft: light-dark(var(--pine-soft-light), var(--pine-soft-dark));
+      }
+
+      accent-color: var(--pine);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding: clamp(20px, 4vw, 48px) 16px clamp(40px, 6vw, 72px);
+    }
+
+    .sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    header.masthead {
+      padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 44px) 24px;
+      border-bottom: 1px dashed var(--line-strong);
+      background: linear-gradient(180deg, var(--stub) 0%, var(--paper) 100%);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    nav.top-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    nav.top-links a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    nav.top-links a[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--pine);
+    }
+
+    nav.top-links a:hover {
+      color: var(--pine);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pledge {
+      margin: 24px clamp(22px, 5vw, 44px) 0;
+      padding: 16px 18px;
+      background: var(--pine-soft);
+      border-left: 3px solid var(--pine);
+      border-radius: 0 10px 10px 0;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .pledge strong {
+      color: var(--pine);
+    }
+
+    main {
+      padding: 24px clamp(22px, 5vw, 44px) 36px;
+    }
+
+    section {
+      padding: 18px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    section:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    h2 .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--ink-soft);
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    a {
+      color: var(--pine);
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      padding: 20px clamp(22px, 5vw, 44px) 26px;
+      background: var(--stub);
+      border-top: 1px dashed var(--line-strong);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--pine);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header class="masthead">
+      <div class="brand-row">
+        <span class="brand-tag">DAYCOST · PRIVACY</span>
+        <nav class="top-links" aria-label="页面导航">
+          <a href="privacy.html" aria-current="page">隐私政策</a>
+          <a href="support.html">技术支持</a>
+        </nav>
+      </div>
+      <h1>DayCost日均花费 · 隐私政策</h1>
+      <p class="subtitle">适用应用：DayCost日均花费（桌面名称：DayCost） · 生效与最近更新日期：2026 年 12 月 22 日</p>
+    </header>
+
+    <div class="pledge" role="note">
+      <strong>一句话承诺：</strong>DayCost日均花费是一款纯本机离线记账工具。你记录的每一条订阅小票和每一件物牌信息都只保存在你的设备本地，我们不注册账号、不设云端服务器、不收集任何个人数据，也没有任何广告或第三方追踪。
+    </div>
+
+    <main>
+      <section>
+        <h2><span class="num">01</span>我们收集哪些信息</h2>
+        <p><strong>我们不收集任何个人信息或使用数据。</strong></p>
+        <ul>
+          <li>无需注册账号、手机号、邮箱或第三方登录即可使用全部功能。</li>
+          <li>不收集设备标识符（IDFA / IDFV）、地理位置、通讯录、相册、剪贴板、麦克风或相机数据。</li>
+          <li>不采集你的账单内容、消费金额、搜索记录或应用内行为日志。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">02</span>数据存储与完全控制</h2>
+        <p>你在应用内录入的订阅项目、物品价格、购入日期、外观偏好与触感设置，均通过 Apple 系统级本地存储框架（SwiftData 与 UserDefaults）<strong>仅保存在你的 iPhone 本机沙盒中</strong>。</p>
+        <ul>
+          <li><strong>随时删除：</strong>你可以在应用内随时编辑、归档或删除任意单条订阅或物品记录。</li>
+          <li><strong>卸载即清除：</strong>卸载 DayCost日均花费 后，应用本机沙盒内的所有数据将由 iOS 系统自动清除。</li>
+          <li><strong>系统级备份：</strong>如果你开启了 Apple iCloud 整机备份或使用电脑进行本地加密备份，本机应用容器可能随 iOS 系统机制一并备份，该过程完全由 Apple 与你的设备控制，开发者无法访问。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">03</span>网络通信与第三方 SDK</h2>
+        <p>DayCost日均花费 核心功能完全离线运行，不向开发者自建服务器发送任何网络请求，也不集成任何第三方统计分析、广告投放、崩溃上报或跨应用追踪 SDK。</p>
+      </section>
+
+      <section>
+        <h2><span class="num">04</span>系统权限说明</h2>
+        <p>本应用不请求定位、相机、照片、通讯录、日历、通知或追踪（ATT）权限。应用内「触感反馈」仅调用 iOS 系统原生触感引擎，不涉及任何个人数据读取。</p>
+      </section>
+
+      <section>
+        <h2><span class="num">05</span>未成年人保护</h2>
+        <p>由于本应用不收集任何个人数据，也不会采集任何未成年人的个人信息。如监护人对本应用有任何疑问，欢迎随时通过下方邮箱联系开发者。</p>
+      </section>
+
+      <section>
+        <h2><span class="num">06</span>隐私政策的变更与联系我们</h2>
+        <p>如果未来版本新增云同步等需要处理网络数据的功能，我们会在功能上线前更新本隐私政策，并在应用内清晰告知并征得你的明确同意。</p>
+        <p>如对本隐私政策有任何问题或建议，请联系开发者任德煜炜：<a href="mailto:rendeyuwei@qq.com">rendeyuwei@qq.com</a>，也可查阅<a href="support.html">技术支持与常见问题</a>。</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 DayCost日均花费 · 开发者：任德煜炜</span>
+      <span><a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">陕ICP备2024052948号</a></span>
+    </footer>
+  </article>
+</body>
+</html>
