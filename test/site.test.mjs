@@ -105,6 +105,12 @@ describe("dist contract", () => {
     assert.ok(mob);
     assert.equal(mob.getAttribute("href"), "/daycost/");
 
+    for (const rel of ["index.html", "en/index.html"]) {
+      const sheet = parseHTML(read(rel)).document.querySelector('link[rel="stylesheet"][href^="/site"]')?.getAttribute("href");
+      assert.match(sheet ?? "", /^\/site\.[0-9a-f]{12}\.css$/, rel);
+      assert.ok(statSync(path.join(dist, sheet.slice(1))).size > 0, sheet);
+    }
+
     const en = read("en/index.html");
     for (const text of [
       "Ren De's personal site · web tools, Mac and iOS apps",

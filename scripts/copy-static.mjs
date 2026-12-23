@@ -139,14 +139,24 @@ const index = await readFile(indexFile, "utf8");
 if (!index.includes(ENTER_TAG)) throw new Error(`index.html is missing ${ENTER_TAG}`);
 await writeFile(indexFile, index.replace(ENTER_TAG, () => `<script data-rf-enter>${lang}</script>`));
 
+const siteCssBytes = await readFile(path.join(pub, "site.css"));
+const siteCssHash = sha256(siteCssBytes).slice(0, 12);
+const siteCssName = `site.${siteCssHash}.css`;
+await writeFile(path.join(dist, siteCssName), siteCssBytes);
+
 const srcToken = 'src="/shell/topbar.js"';
 const srcNext = `src="${current.topbar.path}"`;
+const siteCssToken = 'href="/site.css"';
+const siteCssNext = `href="/${siteCssName}"`;
 for (const rel of ["index.html", "en/index.html"]) {
   const file = path.join(dist, rel);
   let html = await readFile(file, "utf8");
   if (html.includes(srcToken)) html = html.replaceAll(srcToken, srcNext);
   html = html.replace(/src="\/shell\/topbar\.[0-9a-f]{64}\.js"/g, srcNext);
   if (!html.includes(srcNext)) throw new Error(`${rel} does not reference ${current.topbar.path}`);
+  if (html.includes(siteCssToken)) html = html.replaceAll(siteCssToken, siteCssNext);
+  html = html.replace(/href="\/site\.[0-9a-f]{12}\.css"/g, siteCssNext);
+  if (!html.includes(siteCssNext)) throw new Error(`${rel} does not reference /${siteCssName}`);
   await writeFile(file, html);
 }
 
@@ -160,6 +170,7 @@ const required = [
   "index.html",
   "en/index.html",
   "site.css",
+  siteCssName,
   "favicon.svg",
   "apple-touch-icon.png",
   "motion.js",
