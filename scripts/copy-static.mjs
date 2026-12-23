@@ -174,6 +174,10 @@ const required = [
   "assets/me-560.jpg",
   "assets/tipwink-icon.png",
   "assets/cursor-paperCat.png",
+  "daycost/index.html",
+  "daycost/privacy.html",
+  "daycost/support.html",
+  "daycost/assets/app-icon.png",
 ];
 
 for (const rel of required) {

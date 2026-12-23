@@ -32,6 +32,10 @@ describe("dist contract", () => {
       "assets/me-560.jpg",
       "assets/tipwink-icon.png",
       "assets/cursor-paperCat.png",
+      "daycost/index.html",
+      "daycost/privacy.html",
+      "daycost/support.html",
+      "daycost/assets/app-icon.png",
     ]) {
       const info = statSync(path.join(dist, rel));
       assert.ok(info.isFile() && info.size > 0, rel);
@@ -52,8 +56,8 @@ describe("dist contract", () => {
     const css = read("site.css");
     for (const text of [
       "rende.fun — 任德的小工具",
-      "任德的个人站 · 网页工具和 Mac 应用",
-      "做几个小工具，各管一件事。<span>网页打开即用，Mac 应用需先下载。</span>",
+      "任德的个人站 · 网页工具、Mac 与 iOS 应用",
+      "做几个小工具，各管一件事。<span>网页打开即用，Mac 与 iOS 应用需先下载。</span>",
       "/easypic/",
       "/shutter/",
       "/recipes/",
@@ -61,6 +65,10 @@ describe("dist contract", () => {
       "macOS 菜单栏光标主题",
       "需下载安装",
       "了解并下载",
+      'DayCost / <span lang="zh-CN">日均花费</span>',
+      "生活小票与物牌日均记账",
+      "纯本机离线",
+      "了解产品",
       "如果你有点子、想合作，或者只是想聊聊，欢迎写信给我。",
       "人在杭州，前端搬砖",
       "摄影、游戏、电影",
@@ -93,13 +101,21 @@ describe("dist contract", () => {
     assert.ok(deskRel.includes("noopener"), "desk rel has noopener");
     assert.ok(deskRel.includes("noreferrer"), "desk rel has noreferrer");
 
+    const mob = parseHTML(html).document.querySelector("a.mob");
+    assert.ok(mob);
+    assert.equal(mob.getAttribute("href"), "/daycost/");
+
     const en = read("en/index.html");
     for (const text of [
-      "Ren De's personal site · web tools and Mac apps",
-      "<span>Open the web tools and use them right away; Mac apps need to be downloaded first.</span>",
+      "Ren De's personal site · web tools, Mac and iOS apps",
+      "<span>Open the web tools and use them right away; Mac and iOS apps need to be downloaded first.</span>",
       '<span lang="zh-CN">纸尖</span> / Tipwink',
       "Cursor themes for the macOS menu bar",
       "Learn and download",
+      'DayCost / <span lang="zh-CN">日均花费</span>',
+      "Daily receipt &amp; item cost ledger for iPhone",
+      "Offline only",
+      "Learn more",
       "If you have an idea, want to collaborate, or just want to chat, write to me.",
     ]) {
       assert.ok(en.includes(text), text);
