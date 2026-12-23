@@ -490,6 +490,9 @@ footer {
   flex-wrap: wrap;
 }
 footer .m { font-family: "JetBrains Mono", monospace; }
+footer .icp { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.15s, border-color 0.15s; }
+footer .icp:hover { color: var(--ink); border-bottom-color: var(--line); }
+footer .icp:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 @media (max-width: 959px) {
   .grid { grid-template-columns: 1fr 1fr; }
